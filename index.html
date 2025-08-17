@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Tier-1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --border: #e5e7eb;
+            --white: #ffffff;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --purple: #8b5cf6;
+            --yellow: #fbbf24;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--light-gray);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header & Controls */
+        .header {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            color: var(--dark);
+        }
+
+        .import-btn-small {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 16px;
+        }
+
+        .import-btn-small:hover {
+            background: var(--light-gray);
+            transform: scale(1.05);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+
+        /* Sort buttons with direction indicators */
+        .sort-buttons {
+            display: flex;
+            background: var(--light-gray);
+            border-radius: 6px;
+            padding: 2px;
+        }
+
+        .sort-btn {
+            padding: 6px 16px;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sort-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .sort-btn:hover:not(.active) {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .sort-direction {
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 200px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px;
+            padding-left: 36px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            background: var(--white);
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+
+        /* Active Filters Bar */
+        .active-filters-bar {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 13px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--light-gray);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--dark);
+        }
+
+        .filter-tag .remove-filter {
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--gray);
+            transition: color 0.2s;
+        }
+
+        .filter-tag .remove-filter:hover {
+            color: var(--danger);
+        }
+
+        .add-filter-btn {
+            padding: 4px 12px;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-filter-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .clear-all-filters {
+            margin-left: auto;
+            padding: 4px 12px;
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            border-radius: 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .clear-all-filters:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        /* Filters Dropdown */
+        .filter-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .filter-dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            min-width: 250px;
+            box-shadow: var(--shadow-lg);
+            border-radius: 8px;
+            z-index: 100;
+            padding: 15px;
+            margin-top: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .filter-dropdown-content.show {
+            display: block;
+        }
+
+        .filter-section {
+            margin-bottom: 15px;
+        }
+
+        .filter-section h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 0;
+            cursor: pointer;
+        }
+
+        .filter-option:hover {
+            background: var(--light-gray);
+            margin: 0 -5px;
+            padding: 4px 5px;
+            border-radius: 4px;
+        }
+
+        .filter-option input {
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            font-size: 14px;
+            flex: 1;
+        }
+
+        /* Sites List */
+        .sites-container {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .site-row {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .site-row:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .site-header {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background: var(--white);
+            transition: background 0.2s;
+            min-height: 48px;
+        }
+
+        .site-header:hover {
+            background: var(--light-gray);
+        }
+
+        .site-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .expand-arrow {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            color: var(--gray);
+        }
+
+        .expand-arrow.expanded {
+            transform: rotate(90deg);
+        }
+
+        .site-domain {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+            min-width: 140px;
+        }
+
+        .chips-container {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .chip-country {
+            background: var(--light-gray);
+            color: var(--gray);
+            border: 1px solid var(--border);
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-casino {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: var(--white);
+        }
+
+        .badge-sports {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: var(--white);
+        }
+
+        .badge-licensed {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .badge-unlicensed {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .site-metrics {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .metric-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        /* Pages Table */
+        .pages-container {
+            background: var(--light-gray);
+            padding: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pages-table {
+            width: 100%;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .pages-table thead {
+            background: var(--light-gray);
+        }
+
+        .pages-table th {
+            padding: 10px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pages-table th.sortable:hover {
+            background: var(--border);
+        }
+
+        .sort-indicator {
+            margin-left: 5px;
+            font-size: 10px;
+            opacity: 0.5;
+        }
+
+        .sort-indicator.active {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .pages-table td {
+            padding: 10px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .page-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .page-link:hover {
+            text-decoration: underline;
+        }
+
+        .license-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .license-badge.licensed {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .license-badge.unlicensed {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        /* Password Modal */
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-modal.active {
+            display: flex;
+        }
+
+        .password-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .password-content h3 {
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .password-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--gray);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+        }
+
+        /* Import Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            color: var(--dark);
+        }
+
+        .file-input-wrapper {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-input-wrapper:hover {
+            border-color: var(--primary);
+            background: var(--light-gray);
+        }
+
+        .file-input-wrapper.has-file {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .import-result {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .import-result.success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            color: var(--success);
+        }
+
+        .import-result.error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 6px 12px;
+            min-width: 36px;
+        }
+
+        .pagination .page-info {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .site-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .site-metrics {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .pages-table {
+                font-size: 12px;
+            }
+
+            .pages-table th, .pages-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <h1>🎯 SEO Tier-1</h1>
+                <button class="import-btn-small" onclick="window.showPasswordModal()" title="Import Data">
+                    📁
+                </button>
+            </div>
+            <div class="controls">
+                <div class="control-group">
+                    <label>Sort by:</label>
+                    <div class="sort-buttons">
+                        <button class="sort-btn active" id="sortFTD">
+                            FTD <span class="sort-direction" id="ftdDirection">↓</span>
+                        </button>
+                        <button class="sort-btn" id="sortLTV">
+                            LTV <span class="sort-direction" id="ltvDirection" style="display:none;">↓</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search sites...">
+                </div>
+            </div>
+        </div>
+
+        <!-- Active Filters Bar -->
+        <div class="active-filters-bar" id="activeFiltersBar">
+            <span class="filter-label">Filters:</span>
+            <div id="activeFilterTags" style="display: inline-flex; gap: 8px; flex-wrap: wrap;"></div>
+            <div class="filter-dropdown">
+                <button class="add-filter-btn">+ Add Filter</button>
+                <div class="filter-dropdown-content" id="filterDropdown">
+                    <div class="filter-section">
+                        <h4>Countries</h4>
+                        <div id="countryFilterOptions"></div>
+                    </div>
+                    <div class="filter-section">
+                        <h4>Verticals</h4>
+                        <div id="verticalFilterOptions"></div>
+                    </div>
+                    <div class="filter-section">
+                        <h4>License Status</h4>
+                        <div id="licenseFilterOptions"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="clear-all-filters" id="clearAllBtn" style="display:none;">Clear All</button>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="sites-container">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalSites">0</div>
+                    <div class="stat-label">Total Sites</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalPages">0</div>
+                    <div class="stat-label">Total Pages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalFTD">0</div>
+                    <div class="stat-label">Total FTD</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalLTV">€0</div>
+                    <div class="stat-label">Total LTV</div>
+                </div>
+            </div>
+
+            <!-- Sites List -->
+            <div id="sitesList"></div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h3>🔒 Enter Password</h3>
+            <input type="password" class="password-input" id="passwordInput" placeholder="Enter password to access import">
+            <div class="password-buttons">
+                <button class="btn btn-secondary">Cancel</button>
+                <button class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div class="modal" id="importModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Import Data</h2>
+            </div>
+            <div class="import-form">
+                <div class="file-input-wrapper" id="fileInputWrapper">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx" style="display: none;">
+                    <div id="fileLabel">
+                        📤 Click to select CSV or Excel file<br>
+                        <small style="color: var(--gray);">Required columns: site_domain, page_path, page_url, country, iso2, vertical, ftd, ltv, license_status</small>
+                    </div>
+                </div>
+                <div class="import-options">
+                    <input type="checkbox" id="clearBeforeImport">
+                    <label for="clearBeforeImport">Clear existing data before import</label>
+                </div>
+                <div id="importResult"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 15px;">
+                    <button class="btn btn-secondary">Cancel</button>
+                    <button class="btn btn-primary" id="importBtn" disabled>Import</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Store
+        let sites = [];
+        let pages = [];
+        let filters = {
+            search: '',
+            countries: [],
+            verticals: [],
+            licenses: []
+        };
+        let currentSort = 'ftd';
+        let sortDirection = 'desc';
+        let currentPage = 1;
+        let itemsPerPage = 20;
+        let expandedSites = new Set();
+        const IMPORT_PASSWORD = '1898089';
+
+        // Initialize sample data
+        function initializeSampleData() {
+            const sampleData = [
+                {
+                    domain: 'olbg.com',
+                    pages: [
+                        { page_path: '/', page_url: 'https://olbg.com/', country: 'United Kingdom', iso2: 'UK', vertical: 'sports', ftd: 1068, ltv: 2029395, license_status: 'Licensed' },
+                        { page_path: '/casino-sites', page_url: 'https://olbg.com/casino-sites', country: 'United Kingdom', iso2: 'UK', vertical: 'casino', ftd: 738, ltv: 464939, license_status: 'Licensed' },
+                        { page_path: '/bookmakers.php', page_url: 'https://olbg.com/bookmakers.php', country: 'United Kingdom', iso2: 'UK', vertical: 'sports', ftd: 586, ltv: 340466, license_status: 'Unlicensed' },
+                        { page_path: '/slots', page_url: 'https://olbg.com/slots', country: 'United Kingdom', iso2: 'UK', vertical: 'casino', ftd: 396, ltv: 249479, license_status: 'Unlicensed' },
+                        { page_path: '/free.php', page_url: 'https://olbg.com/free.php', country: 'United Kingdom', iso2: 'UK', vertical: 'sports', ftd: 296, ltv: 85988, license_status: 'Licensed' },
+                        { page_path: '/ie', page_url: 'https://olbg.com/ie', country: 'Ireland', iso2: 'IE', vertical: 'sports', ftd: 182, ltv: 75530, license_status: 'Licensed' },
+                        { page_path: '/ie/bookmakers', page_url: 'https://olbg.com/ie/bookmakers', country: 'Ireland', iso2: 'IE', vertical: 'sports', ftd: 174, ltv: 101094, license_status: 'Unlicensed' },
+                        { page_path: '/ie/casino-sites', page_url: 'https://olbg.com/ie/casino-sites', country: 'Ireland', iso2: 'IE', vertical: 'casino', ftd: 161, ltv: 101430, license_status: 'Licensed' }
+                    ]
+                },
+                {
+                    domain: 'oddschecker.com',
+                    pages: [
+                        { page_path: '/', page_url: 'https://oddschecker.com/', country: 'United Kingdom', iso2: 'UK', vertical: 'sports', ftd: 850, ltv: 2199361, license_status: 'Licensed' },
+                        { page_path: '/casino', page_url: 'https://oddschecker.com/casino', country: 'United Kingdom', iso2: 'UK', vertical: 'casino', ftd: 450, ltv: 890000, license_status: 'Licensed' },
+                        { page_path: '/ie', page_url: 'https://oddschecker.com/ie', country: 'Ireland', iso2: 'IE', vertical: 'sports', ftd: 320, ltv: 650000, license_status: 'Licensed' },
+                        { page_path: '/es', page_url: 'https://oddschecker.com/es', country: 'Spain', iso2: 'ES', vertical: 'sports', ftd: 280, ltv: 459361, license_status: 'Licensed' }
+                    ]
+                },
+                {
+                    domain: 'gambling.com',
+                    pages: [
+                        { page_path: '/de', page_url: 'https://gambling.com/de', country: 'Germany', iso2: 'DE', vertical: 'casino', ftd: 420, ltv: 1257987, license_status: 'Licensed' },
+                        { page_path: '/ie', page_url: 'https://gambling.com/ie', country: 'Ireland', iso2: 'IE', vertical: 'casino', ftd: 380, ltv: 765000, license_status: 'Licensed' },
+                        { page_path: '/es', page_url: 'https://gambling.com/es', country: 'Spain', iso2: 'ES', vertical: 'sports', ftd: 290, ltv: 505987, license_status: 'Licensed' },
+                        { page_path: '/uk', page_url: 'https://gambling.com/uk', country: 'United Kingdom', iso2: 'UK', vertical: 'casino', ftd: 510, ltv: 1000000, license_status: 'Licensed' }
+                    ]
+                }
+            ];
+
+            pages = [];
+            sites = [];
+            
+            sampleData.forEach((site, siteIndex) => {
+                const siteId = siteIndex + 1;
+                sites.push({
+                    id: siteId,
+                    domain: site.domain
+                });
+                
+                site.pages.forEach(page => {
+                    if (page.vertical === 'sport') {
+                        page.vertical = 'sports';
+                    }
+                    pages.push({
+                        ...page,
+                        site_id: siteId
+                    });
+                });
+            });
+
+            saveDataToStorage();
+            updateDisplay();
+        }
+
+        // Calculate site aggregates
+        function calculateSiteAggregates() {
+            return sites.map(site => {
+                const sitePages = getFilteredPagesForSite(site.id);
+                const countries = [...new Set(sitePages.map(p => p.iso2))];
+                const verticals = [...new Set(sitePages.map(p => p.vertical))];
+                const licenses = [...new Set(sitePages.map(p => p.license_status))];
+                const ftd_sum = sitePages.reduce((sum, p) => sum + (p.ftd || 0), 0);
+                const ltv_sum = sitePages.reduce((sum, p) => sum + (p.ltv || 0), 0);
+                
+                return {
+                    ...site,
+                    countries,
+                    verticals,
+                    licenses,
+                    ftd_sum,
+                    ltv_sum,
+                    page_count: sitePages.length
+                };
+            });
+        }
+
+        // Get filtered pages for a specific site
+        function getFilteredPagesForSite(siteId) {
+            return pages.filter(page => {
+                if (page.site_id !== siteId) return false;
+                
+                if (filters.countries.length > 0 && !filters.countries.includes(page.iso2)) {
+                    return false;
+                }
+                if (filters.verticals.length > 0 && !filters.verticals.includes(page.vertical)) {
+                    return false;
+                }
+                if (filters.licenses.length > 0 && !filters.licenses.includes(page.license_status)) {
+                    return false;
+                }
+                
+                return true;
+            });
+        }
+
+        // Apply filters and search
+        function getFilteredSites() {
+            let aggregatedSites = calculateSiteAggregates();
+            
+            aggregatedSites = aggregatedSites.filter(site => site.page_count > 0);
+            
+            if (filters.search) {
+                const searchLower = filters.search.toLowerCase();
+                aggregatedSites = aggregatedSites.filter(site => 
+                    site.domain.toLowerCase().includes(searchLower)
+                );
+            }
+            
+            aggregatedSites.sort((a, b) => {
+                let compareValue = 0;
+                
+                if (currentSort === 'ftd') {
+                    compareValue = a.ftd_sum - b.ftd_sum;
+                } else if (currentSort === 'ltv') {
+                    compareValue = a.ltv_sum - b.ltv_sum;
+                }
+                
+                return sortDirection === 'desc' ? -compareValue : compareValue;
+            });
+            
+            return aggregatedSites;
+        }
+
+        // Format currency
+        function formatCurrency(value) {
+            return '€' + value.toLocaleString('en-US');
+        }
+
+        // Toggle sort direction
+        function toggleSort(field) {
+            if (currentSort === field) {
+                sortDirection = sortDirection === 'desc' ? 'asc' : 'desc';
+            } else {
+                currentSort = field;
+                sortDirection = 'desc';
+            }
+            
+            document.getElementById('sortFTD').classList.remove('active');
+            document.getElementById('sortLTV').classList.remove('active');
+            
+            if (field === 'ftd') {
+                document.getElementById('sortFTD').classList.add('active');
+                document.getElementById('ftdDirection').style.display = 'inline';
+                document.getElementById('ftdDirection').textContent = sortDirection === 'desc' ? '↓' : '↑';
+                document.getElementById('ltvDirection').style.display = 'none';
+            } else {
+                document.getElementById('sortLTV').classList.add('active');
+                document.getElementById('ltvDirection').style.display = 'inline';
+                document.getElementById('ltvDirection').textContent = sortDirection === 'desc' ? '↓' : '↑';
+                document.getElementById('ftdDirection').style.display = 'none';
+            }
+            
+            updateDisplay();
+        }
+
+        // Render sites list
+        function renderSites() {
+            const filteredSites = getFilteredSites();
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedSites = filteredSites.slice(startIndex, endIndex);
+            
+            const sitesList = document.getElementById('sitesList');
+            
+            if (paginatedSites.length === 0) {
+                sitesList.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No sites found</h3>
+                        <p>Try adjusting your filters or search criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            sitesList.innerHTML = paginatedSites.map(site => {
+                const isExpanded = expandedSites.has(site.id);
+                const sitePages = getFilteredPagesForSite(site.id);
+                
+                return `
+                    <div class="site-row">
+                        <div class="site-header">
+                            <div class="site-info">
+                                <div class="expand-arrow ${isExpanded ? 'expanded' : ''}">▶</div>
+                                <div class="site-domain">${site.domain}</div>
+                                <div class="chips-container">
+                                    ${site.countries.map(iso => `<span class="chip chip-country">${iso}</span>`).join('')}
+                                </div>
+                                <div class="chips-container">
+                                    ${site.verticals.map(v => `<span class="badge badge-${v}">${v.toUpperCase()}</span>`).join('')}
+                                </div>
+                                <div class="chips-container">
+                                    ${site.licenses.map(l => `<span class="badge badge-${l.toLowerCase()}">${l.toUpperCase()}</span>`).join('')}
+                                </div>
+                            </div>
+                            <div class="site-metrics">
+                                <div class="metric">
+                                    <div class="metric-value">${formatCurrency(site.ltv_sum)}</div>
+                                    <div class="metric-label">LTV</div>
+                                </div>
+                            </div>
+                        </div>
+                        ${isExpanded ? renderPagesTable(sitePages, site.id) : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            renderPagination(filteredSites.length);
+            
+            // Add event listeners after rendering
+            document.querySelectorAll('.site-header').forEach((header, index) => {
+                header.onclick = () => {
+                    const siteId = paginatedSites[index].id;
+                    toggleSite(siteId);
+                };
+            });
+            
+            // Add sorting listeners for table headers
+            document.querySelectorAll('.pages-table th.sortable').forEach(th => {
+                th.onclick = () => {
+                    const siteId = parseInt(th.dataset.site);
+                    const field = th.dataset.field;
+                    sortPagesInSite(siteId, field);
+                };
+            });
+        }
+
+        // Render pages table for a site with sorting
+        let pageSortState = {};
+        
+        function renderPagesTable(sitePages, siteId) {
+            if (sitePages.length === 0) {
+                return `
+                    <div class="pages-container">
+                        <div class="empty-state">
+                            <p>No pages match the current filters</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Apply sorting if needed
+            const sortKey = pageSortState[siteId];
+            if (sortKey) {
+                const [field, direction] = sortKey.split('_');
+                sitePages = [...sitePages].sort((a, b) => {
+                    const compareValue = a[field] - b[field];
+                    return direction === 'desc' ? -compareValue : compareValue;
+                });
+            }
+            
+            return `
+                <div class="pages-container">
+                    <table class="pages-table">
+                        <thead>
+                            <tr>
+                                <th>Page</th>
+                                <th>Country</th>
+                                <th>Licensed</th>
+                                <th>Vertical</th>
+                                <th class="sortable" data-site="${siteId}" data-field="ftd">
+                                    FTD <span class="sort-indicator">↕</span>
+                                </th>
+                                <th class="sortable" data-site="${siteId}" data-field="ltv">
+                                    LTV <span class="sort-indicator">↕</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${sitePages.map(page => `
+                                <tr>
+                                    <td>
+                                        <a href="${page.page_url}" target="_blank" class="page-link">
+                                            ${page.page_path} <span style="font-size: 11px;">↗</span>
+                                        </a>
+                                    </td>
+                                    <td>${page.country}</td>
+                                    <td>
+                                        <span class="license-badge ${page.license_status.toLowerCase()}">
+                                            ${page.license_status}
+                                        </span>
+                                    </td>
+                                    <td><span class="badge badge-${page.vertical}">${page.vertical.toUpperCase()}</span></td>
+                                    <td><strong>${page.ftd}</strong></td>
+                                    <td><strong>${formatCurrency(page.ltv)}</strong></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        // Sort pages within a site
+        function sortPagesInSite(siteId, field) {
+            const currentSort = pageSortState[siteId];
+            let newDirection = 'desc';
+            
+            if (currentSort && currentSort.startsWith(field)) {
+                const currentDirection = currentSort.split('_')[1];
+                newDirection = currentDirection === 'desc' ? 'asc' : 'desc';
+            }
+            
+            pageSortState[siteId] = `${field}_${newDirection}`;
+            renderSites();
+        }
+
+        // Render pagination
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            const pagination = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                pagination.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            html += `<button class="btn btn-secondary" ${currentPage === 1 ? 'disabled' : ''}>←</button>`;
+            
+            const maxButtons = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxButtons / 2));
+            let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+            
+            if (endPage - startPage < maxButtons - 1) {
+                startPage = Math.max(1, endPage - maxButtons + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="${i === currentPage ? 'btn btn-primary' : 'btn btn-secondary'}" data-page="${i}">${i}</button>`;
+            }
+            
+            html += `<button class="btn btn-secondary" ${currentPage === totalPages ? 'disabled' : ''}>→</button>`;
+            html += `<span class="page-info">Page ${currentPage} of ${totalPages}</span>`;
+            
+            pagination.innerHTML = html;
+            
+            // Add event listeners
+            pagination.querySelectorAll('button').forEach(btn => {
+                btn.onclick = (e) => {
+                    const page = e.target.dataset.page;
+                    if (page) {
+                        changePage(parseInt(page));
+                    } else if (e.target.textContent === '←') {
+                        changePage(currentPage - 1);
+                    } else if (e.target.textContent === '→') {
+                        changePage(currentPage + 1);
+                    }
+                };
+            });
+        }
+
+        // Toggle site expansion
+        function toggleSite(siteId) {
+            if (expandedSites.has(siteId)) {
+                expandedSites.delete(siteId);
+            } else {
+                expandedSites.add(siteId);
+            }
+            renderSites();
+        }
+
+        // Change page
+        function changePage(page) {
+            if (page < 1) return;
+            currentPage = page;
+            renderSites();
+            window.scrollTo(0, 0);
+        }
+
+        // Update display
+        function updateDisplay() {
+            updateStats();
+            updateFilterOptions();
+            renderActiveFilters();
+            renderSites();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const filteredSites = getFilteredSites();
+            const totalFTD = filteredSites.reduce((sum, site) => sum + site.ftd_sum, 0);
+            const totalLTV = filteredSites.reduce((sum, site) => sum + site.ltv_sum, 0);
+            const totalPageCount = filteredSites.reduce((sum, site) => sum + site.page_count, 0);
+            
+            document.getElementById('totalSites').textContent = filteredSites.length;
+            document.getElementById('totalPages').textContent = totalPageCount;
+            document.getElementById('totalFTD').textContent = totalFTD.toLocaleString();
+            document.getElementById('totalLTV').textContent = formatCurrency(totalLTV);
+        }
+
+        // Update filter options
+        function updateFilterOptions() {
+            const allCountries = [...new Set(pages.map(p => p.iso2))].sort();
+            const allVerticals = [...new Set(pages.map(p => p.vertical))].sort();
+            const allLicenses = [...new Set(pages.map(p => p.license_status))].sort();
+            
+            document.getElementById('countryFilterOptions').innerHTML = allCountries.map(country => `
+                <div class="filter-option">
+                    <input type="checkbox" id="country_${country}" value="${country}" 
+                        ${filters.countries.includes(country) ? 'checked' : ''}>
+                    <label for="country_${country}">${country}</label>
+                </div>
+            `).join('');
+            
+            document.getElementById('verticalFilterOptions').innerHTML = allVerticals.map(vertical => `
+                <div class="filter-option">
+                    <input type="checkbox" id="vertical_${vertical}" value="${vertical}"
+                        ${filters.verticals.includes(vertical) ? 'checked' : ''}>
+                    <label for="vertical_${vertical}">${vertical.charAt(0).toUpperCase() + vertical.slice(1)}</label>
+                </div>
+            `).join('');
+            
+            document.getElementById('licenseFilterOptions').innerHTML = allLicenses.map(license => `
+                <div class="filter-option">
+                    <input type="checkbox" id="license_${license}" value="${license}"
+                        ${filters.licenses.includes(license) ? 'checked' : ''}>
+                    <label for="license_${license}">${license}</label>
+                </div>
+            `).join('');
+            
+            // Add event listeners
+            document.querySelectorAll('#countryFilterOptions input').forEach(input => {
+                input.onchange = () => toggleFilter('countries', input.value);
+            });
+            
+            document.querySelectorAll('#verticalFilterOptions input').forEach(input => {
+                input.onchange = () => toggleFilter('verticals', input.value);
+            });
+            
+            document.querySelectorAll('#licenseFilterOptions input').forEach(input => {
+                input.onchange = () => toggleFilter('licenses', input.value);
+            });
+        }
+
+        // Toggle filter
+        function toggleFilter(type, value) {
+            const index = filters[type].indexOf(value);
+            if (index > -1) {
+                filters[type].splice(index, 1);
+            } else {
+                filters[type].push(value);
+            }
+            
+            currentPage = 1;
+            updateDisplay();
+        }
+
+        // Render active filters
+        function renderActiveFilters() {
+            const activeFilterTags = document.getElementById('activeFilterTags');
+            const clearAllBtn = document.getElementById('clearAllBtn');
+            
+            let html = '';
+            
+            filters.countries.forEach(country => {
+                html += `
+                    <span class="filter-tag">
+                        ${country}
+                        <span class="remove-filter" data-type="countries" data-value="${country}">✕</span>
+                    </span>
+                `;
+            });
+            
+            filters.verticals.forEach(vertical => {
+                html += `
+                    <span class="filter-tag">
+                        ${vertical.charAt(0).toUpperCase() + vertical.slice(1)}
+                        <span class="remove-filter" data-type="verticals" data-value="${vertical}">✕</span>
+                    </span>
+                `;
+            });
+            
+            filters.licenses.forEach(license => {
+                html += `
+                    <span class="filter-tag">
+                        ${license}
+                        <span class="remove-filter" data-type="licenses" data-value="${license}">✕</span>
+                    </span>
+                `;
+            });
+            
+            activeFilterTags.innerHTML = html;
+            
+            // Add event listeners for remove buttons
+            document.querySelectorAll('.remove-filter').forEach(btn => {
+                btn.onclick = () => {
+                    toggleFilter(btn.dataset.type, btn.dataset.value);
+                };
+            });
+            
+            const hasFilters = filters.countries.length > 0 || filters.verticals.length > 0 || filters.licenses.length > 0;
+            clearAllBtn.style.display = hasFilters ? 'block' : 'none';
+        }
+
+        // Clear all filters
+        function clearAllFilters() {
+            filters.countries = [];
+            filters.verticals = [];
+            filters.licenses = [];
+            
+            currentPage = 1;
+            updateDisplay();
+        }
+
+        // Toggle filter dropdown
+        function toggleFilterDropdown() {
+            const dropdown = document.getElementById('filterDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Password Modal Functions
+        function showPasswordModal() {
+            console.log('Opening password modal...');
+            const modal = document.getElementById('passwordModal');
+            if (modal) {
+                modal.classList.add('active');
+                const input = document.getElementById('passwordInput');
+                if (input) {
+                    setTimeout(() => input.focus(), 100);
+                }
+            } else {
+                console.error('Password modal not found!');
+            }
+        }
+
+        function closePasswordModal() {
+            console.log('Closing password modal...');
+            const modal = document.getElementById('passwordModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function checkPassword() {
+            console.log('Checking password...');
+            const enteredPassword = document.getElementById('passwordInput').value;
+            if (enteredPassword === IMPORT_PASSWORD) {
+                console.log('Password correct!');
+                closePasswordModal();
+                showImportModal();
+            } else {
+                alert('Incorrect password. Please enter: 1898089');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        }
+
+        // Import Modal Functions
+        function showImportModal() {
+            console.log('Opening import modal...');
+            const modal = document.getElementById('importModal');
+            if (modal) {
+                modal.classList.add('active');
+            } else {
+                console.error('Import modal not found!');
+            }
+        }
+
+        function closeImportModal() {
+            console.log('Closing import modal...');
+            const modal = document.getElementById('importModal');
+            if (modal) {
+                modal.classList.remove('active');
+                document.getElementById('fileInput').value = '';
+                document.getElementById('fileLabel').innerHTML = `
+                    📤 Click to select CSV or Excel file<br>
+                    <small style="color: var(--gray);">Required columns: site_domain, page_path, page_url, country, iso2, vertical, ftd, ltv, license_status</small>
+                `;
+                document.getElementById('fileInputWrapper').classList.remove('has-file');
+                document.getElementById('importBtn').disabled = true;
+                document.getElementById('importResult').innerHTML = '';
+            }
+        }
+
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Initializing SEO Tier-1 Platform...');
+            
+            // Sort buttons
+            document.getElementById('sortFTD').addEventListener('click', () => toggleSort('ftd'));
+            document.getElementById('sortLTV').addEventListener('click', () => toggleSort('ltv'));
+            
+            // Search input
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                filters.search = e.target.value;
+                currentPage = 1;
+                updateDisplay();
+            });
+            
+            // Import button - Fixed
+            const importBtn = document.querySelector('.import-btn-small');
+            if (importBtn) {
+                importBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Import button clicked');
+                    showPasswordModal();
+                });
+            }
+            
+            // Password modal buttons - Fixed
+            const passwordCancelBtn = document.querySelector('.password-modal .btn-secondary');
+            if (passwordCancelBtn) {
+                passwordCancelBtn.addEventListener('click', closePasswordModal);
+            }
+            
+            const passwordSubmitBtn = document.querySelector('.password-modal .btn-primary');
+            if (passwordSubmitBtn) {
+                passwordSubmitBtn.addEventListener('click', checkPassword);
+            }
+            
+            // Import modal buttons - Fixed
+            const importCancelBtn = document.querySelector('#importModal .btn-secondary');
+            if (importCancelBtn) {
+                importCancelBtn.addEventListener('click', closeImportModal);
+            }
+            
+            // File input wrapper
+            const fileWrapper = document.getElementById('fileInputWrapper');
+            if (fileWrapper) {
+                fileWrapper.addEventListener('click', () => {
+                    document.getElementById('fileInput').click();
+                });
+            }
+            
+            // File input change
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        document.getElementById('fileLabel').innerHTML = `✅ Selected: ${file.name}<br><small style="color: var(--gray);">Size: ${(file.size / 1024).toFixed(2)} KB</small>`;
+                        document.getElementById('fileInputWrapper').classList.add('has-file');
+                        document.getElementById('importBtn').disabled = false;
+                    }
+                });
+            }
+            
+            // Import button in modal
+            const importSubmitBtn = document.getElementById('importBtn');
+            if (importSubmitBtn) {
+                importSubmitBtn.addEventListener('click', performImport);
+            }
+            
+            // Filter dropdown
+            const addFilterBtn = document.querySelector('.add-filter-btn');
+            if (addFilterBtn) {
+                addFilterBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    toggleFilterDropdown();
+                });
+            }
+            
+            // Clear all filters
+            const clearBtn = document.getElementById('clearAllBtn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', clearAllFilters);
+            }
+            
+            // Close dropdowns on outside click
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.filter-dropdown')) {
+                    const dropdown = document.getElementById('filterDropdown');
+                    if (dropdown) {
+                        dropdown.classList.remove('show');
+                    }
+                }
+            });
+            
+            // Close modals on outside click
+            const passwordModal = document.getElementById('passwordModal');
+            if (passwordModal) {
+                passwordModal.addEventListener('click', (e) => {
+                    if (e.target === passwordModal) {
+                        closePasswordModal();
+                    }
+                });
+            }
+            
+            const importModal = document.getElementById('importModal');
+            if (importModal) {
+                importModal.addEventListener('click', (e) => {
+                    if (e.target === importModal) {
+                        closeImportModal();
+                    }
+                });
+            }
+            
+            // Enter key for password
+            const passwordInput = document.getElementById('passwordInput');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        checkPassword();
+                    }
+                });
+            }
+            
+            // Initialize with data from storage or sample data
+            loadDataFromStorage();
+        });
+
+        // Make functions globally accessible
+        window.showPasswordModal = showPasswordModal;
+        window.closePasswordModal = closePasswordModal;
+        window.checkPassword = checkPassword;
+        window.showImportModal = showImportModal;
+        window.closeImportModal = closeImportModal;
+        window.toggleSort = toggleSort;
+        window.toggleFilter = toggleFilter;
+        window.toggleFilterDropdown = toggleFilterDropdown;
+        window.clearAllFilters = clearAllFilters;
+        window.toggleSite = toggleSite;
+        window.changePage = changePage;
+        window.performImport = performImport;
+        async function performImport() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            const clearBefore = document.getElementById('clearBeforeImport').checked;
+            const resultDiv = document.getElementById('importResult');
+            
+            try {
+                const text = await file.text();
+                let data;
+                
+                if (file.name.endsWith('.csv')) {
+                    data = parseCSV(text);
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="import-result error">
+                            Excel import requires additional libraries. Please use CSV format.
+                        </div>
+                    `;
+                    return;
+                }
+                
+                if (clearBefore) {
+                    sites = [];
+                    pages = [];
+                }
+                
+                const siteMap = new Map();
+                let imported = 0;
+                let errors = 0;
+                
+                data.forEach((row) => {
+                    try {
+                        if (!row.site_domain || !row.page_url) {
+                            errors++;
+                            return;
+                        }
+                        
+                        let siteId;
+                        if (siteMap.has(row.site_domain)) {
+                            siteId = siteMap.get(row.site_domain);
+                        } else {
+                            siteId = sites.length + 1;
+                            sites.push({
+                                id: siteId,
+                                domain: row.site_domain
+                            });
+                            siteMap.set(row.site_domain, siteId);
+                        }
+                        
+                        let vertical = (row.vertical || 'casino').toLowerCase();
+                        if (vertical === 'sport') {
+                            vertical = 'sports';
+                        }
+                        
+                        let country = row.country || 'Unknown';
+                        if (country.toLowerCase() === 'unknown' && row.iso2 === 'UK') {
+                            country = 'United Kingdom';
+                        }
+                        
+                        pages.push({
+                            site_id: siteId,
+                            page_path: row.page_path || '/',
+                            page_url: row.page_url,
+                            country: country,
+                            iso2: (row.iso2 || 'XX').toUpperCase(),
+                            vertical: vertical,
+                            ftd: parseInt(row.ftd) || 0,
+                            ltv: parseInt(row.ltv) || 0,
+                            license_status: row.license_status || 'Unlicensed',
+                            comment: row.comment || ''
+                        });
+                        
+                        imported++;
+                    } catch (e) {
+                        errors++;
+                    }
+                });
+                
+                resultDiv.innerHTML = `
+                    <div class="import-result success">
+                        ✅ Import completed!<br>
+                        Imported: ${imported} pages<br>
+                        Sites: ${sites.length}<br>
+                        ${errors > 0 ? `Errors: ${errors}` : ''}
+                    </div>
+                `;
+                
+                updateDisplay();
+                
+                setTimeout(() => {
+                    closeImportModal();
+                }, 2000);
+                
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="import-result error">
+                        ❌ Import failed: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Parse CSV helper function
+        function parseCSV(text) {
+            const lines = text.split('\n').filter(line => line.trim());
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+            const data = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',').map(v => v.trim());
+                const row = {};
+                headers.forEach((header, index) => {
+                    row[header] = values[index] || '';
+                });
+                data.push(row);
+            }
+            
+            return data;
+        }
+    </script>
+</body>
+</html>
